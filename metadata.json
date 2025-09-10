@@ -1,0 +1,6 @@
+{
+  "name": "AI Contract Analyzer",
+  "description": "An AI-powered tool to analyze legal contracts. Paste or upload a contract to extract key obligations, identify potential red flags, and list important deadlines, helping you understand complex documents faster.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
