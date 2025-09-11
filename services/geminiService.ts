@@ -2,13 +2,13 @@
 import { GoogleGenAI, Chat } from "@google/genai";
 import { Analysis } from "../types";
 
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-    throw new Error("Missing Google Gemini API key. Please set the API_KEY environment variable.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
+const getClient = (): GoogleGenAI => {
+    const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+        throw new Error("Missing Google Gemini API key. Set GEMINI_API_KEY in your environment.");
+    }
+    return new GoogleGenAI({ apiKey });
+};
 
 const parseJsonFromText = <T,>(text: string): T => {
     let jsonStr = text.trim();
@@ -69,6 +69,7 @@ export const analyzeContract = async (contractText: string): Promise<Analysis> =
     `;
 
     try {
+        const ai = getClient();
         const response = await ai.models.generateContent({
             model: "gemini-2.5-flash-preview-04-17",
             contents: prompt,
@@ -107,6 +108,7 @@ export const analyzeContract = async (contractText: string): Promise<Analysis> =
 };
 
 export const startChat = (contractText: string): Chat => {
+    const ai = getClient();
     const chat = ai.chats.create({
         model: 'gemini-2.5-flash-preview-04-17',
         config: {
