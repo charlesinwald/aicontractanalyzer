@@ -110,7 +110,7 @@ export const analyzeContract = async (contractText: string): Promise<Analysis> =
 export const startChat = (contractText: string): Chat => {
     const ai = getClient();
     const chat = ai.chats.create({
-        model: 'gemini-1.5-flash',
+        model: 'gemini-2.5-flash',
         config: {
             systemInstruction: `You are an expert legal AI assistant. You will be answering questions about a contract. Your knowledge is strictly limited to the text of the contract provided below. Do not use external knowledge or make assumptions. Answer concisely and refer back to the contract text when possible.
 

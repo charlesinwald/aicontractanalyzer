@@ -39,8 +39,13 @@ const App: React.FC = () => {
       setError('Please paste or upload a contract to analyze.');
       return;
     }
-    
-    handleClear();
+
+    // Reset only the states that need to be cleared before analysis
+    setAnalysis(null);
+    setError(null);
+    setChatSession(null);
+    setChatHistory([]);
+    setHighlightedClause(null);
     setIsLoading(true);
 
     try {
@@ -60,7 +65,7 @@ const App: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [contractText, handleClear]);
+  }, [contractText]);
 
   const handleSendMessage = useCallback(async (message: string) => {
     if (!chatSession) return;
